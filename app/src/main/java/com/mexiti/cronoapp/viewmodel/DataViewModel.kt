@@ -7,18 +7,24 @@ import com.mexiti.cronoapp.repository.CronosRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/*Este wey nos ayuda a cargar todos los elementos guardados y que se muestren en una vista.
+es decir, los cronómetros guradados con sus respectivas actividades
+
+ */
 @HiltViewModel
 class DataViewModel @Inject constructor(
     private val repository:CronosRepository):ViewModel() {
-        private val _cronoList = MutableStateFlow<List<Cronos>>(emptyList())
+    private val _cronoList = MutableStateFlow<List<Cronos>>(emptyList())
+    val cronoList = _cronoList.asStateFlow()
     init {
         viewModelScope.launch(Dispatchers.IO) {
 
             repository.getAllcronos().collect(){
-                item  ->
+                    item  ->
                 if (item.isNullOrEmpty()){
                     _cronoList.value = emptyList()
                 }else{

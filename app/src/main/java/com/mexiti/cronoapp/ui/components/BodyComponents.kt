@@ -24,7 +24,7 @@ import com.mexiti.cronoapp.R
 
 /* This file contain components of App that show important information. */
 @Composable
-fun formatTiempo(time:Long):String{
+fun formatTiempo(time:Long):String{     //aquí nomas es para darle formato y que se muestre bien el cronómetro
     val segundos = time % 60
     val minutos = (time/60)%60
     val horas = time/3600
@@ -49,7 +49,7 @@ fun MainTextField(value: String,
             .fillMaxWidth()
             .padding(horizontal = 30.dp)
             .padding(bottom = 15.dp)
-        )
+    )
 }
 
 @Composable
@@ -70,7 +70,7 @@ fun CronCard(title: String,
             Text(text = title,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
-                )
+            )
             Row {
                 Icon(painter = painterResource(id = R.drawable.icon_timer_24),
                     contentDescription = "",
@@ -91,36 +91,28 @@ fun CronCard(title: String,
 
     }
 }
-
-
 /** Add into this section String Format Time   **/
-
-
-
-
-
-
 @Preview(showBackground = true, backgroundColor = 2345 )
 @Composable
 fun MainTitlePreview(){
-    MainTitle(title = "CronoApp")
+    MainTitle(title = "CronoAppDavid")
 }
 
 
 
-    @Preview(showBackground = true)
-    @Composable
-    fun MainTextfieldPreview(){
+@Preview(showBackground = true)
+@Composable
+fun MainTextfieldPreview(){
 
-        MainTextField(value = "00:05:00", onValueChange ={} , label = "Score" )
+    MainTextField(value = "00:05:00", onValueChange ={} , label = "Score" )
 
-    }
+}
 
 
 @Preview(showBackground = true)
 @Composable
 fun CronCardPreview(){
     CronCard(title = "Cronos", crono = "01:24:00") {
-        
+
     }
 }

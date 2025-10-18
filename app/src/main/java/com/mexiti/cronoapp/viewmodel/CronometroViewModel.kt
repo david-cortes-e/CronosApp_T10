@@ -14,22 +14,24 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
+/*
+En este viewmodel está el control de ejecución como guardar, pausar, etc.
+ */
 @HiltViewModel
 class CronometroViewModel @Inject constructor(
     private val repository: CronosRepository) :ViewModel()  {
 
-        var state by mutableStateOf(CronoState())
-            private set
-        var cronoJob by mutableStateOf<Job?>(null)
-            private set
-        var time by mutableStateOf(0L)
-            private set
+    var state by mutableStateOf(CronoState())
+        private set
+    var cronoJob by mutableStateOf<Job?>(null)
+        private set
+    var time by mutableStateOf(0L)
+        private set
 
     fun getCronoById(id:Long){
         viewModelScope.launch(Dispatchers.IO) {
-            repository.getCronByID(id).collect{
-             item ->
+            repository.getCronByID(id).collect{        //usamos el id para no usar el "where" y que se pueda mostrar la info en la pantalla
+                    item ->
                 if(item !=  null){
                     time = item.crono
                     state = state.copy(title = item.title)
@@ -73,7 +75,7 @@ class CronometroViewModel @Inject constructor(
             showTextField = true
         )
     }
-
+    //el contador, común y corriente
     fun cronos(){
         if(state.cronometroActivo){
             cronoJob?.cancel()

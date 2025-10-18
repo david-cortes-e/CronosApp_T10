@@ -26,7 +26,7 @@ object AppModule{
         return Room.databaseBuilder(
             context= context,
             CronosDataBase::class.java,
-            name = "cronos_db"
+            name = "cronos_db" //aquí se le pone el nombre a la base de datos
         ).fallbackToDestructiveMigration()
             .build()
     }

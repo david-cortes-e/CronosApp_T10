@@ -41,9 +41,9 @@ fun ContentAddView(it:PaddingValues,
                    navController: NavController,
                    cronometroVM: CronometroViewModel,
                    dataVM:DataViewModel
-                   ){
+){
     val state = cronometroVM.state
-    LaunchedEffect(key1 = state.cronometroActivo ){
+    LaunchedEffect(key1 = state.cronometroActivo ){ //Sabemos que Launch manda a una corrutina, pero si queremos hacer que se ejecute directamente usamos LaunchEffect
         cronometroVM.cronos()
     }
     Column(
@@ -59,23 +59,23 @@ fun ContentAddView(it:PaddingValues,
             fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.Center,
             modifier = Modifier.padding(vertical = 16.dp)
-            ) {
+        ) {
             CircleButton(icon = painterResource(id = R.drawable.play_arrow_24),
-                    //Enable Cronom State
+                //Enable Cronom State
                 enabled = !state.cronometroActivo
             ) {
                 //Start cronomVM.iniciar()
                 cronometroVM.iniciar()
             }
             CircleButton(icon = painterResource(id = R.drawable.pause_24),
-                    //State pause
+                //State pause
                 enabled = state.cronometroActivo
             ) {
                 //Start cronomVM.pausar()
                 cronometroVM.pausar()
             }
             CircleButton(icon = painterResource(id = R.drawable.stop_24),
-                    // State inactivo
+                // State inactivo
                 enabled = !state.cronometroActivo
 
             ) {
@@ -83,8 +83,8 @@ fun ContentAddView(it:PaddingValues,
                 cronometroVM.detener()
             }
             CircleButton(icon = painterResource(id = R.drawable.save_24),
-                    //state Save
-                    enabled = state.showSaveButton
+                //state Save
+                enabled = state.showSaveButton
             ) {
                 //Start cronomVM.showTextField()
                 cronometroVM.showTextField()
@@ -98,16 +98,16 @@ fun ContentAddView(it:PaddingValues,
                 onValueChange = {cronometroVM.onValue(it)}  ,
                 label = "Title")
 
-            Button(onClick = {
+            Button(onClick = {       //a través del view model accedemos al método cronos
                 dataVM.addCrono(
                     Cronos(title = state.title,
                         crono = cronometroVM.time
-                        )
+                    )
                 )
                 cronometroVM.detener()
                 navController.popBackStack()
             }) {
-                    Text(text = "Guardar")
+                Text(text = "Guardar")
             }
 
         }
@@ -121,7 +121,7 @@ fun ContentAddView(it:PaddingValues,
 fun AddView(navController: NavController,
             cronometroVM: CronometroViewModel,
             dataVM: DataViewModel
-            ){
+){
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -130,12 +130,12 @@ fun AddView(navController: NavController,
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
                 navigationIcon = {
-                    MainIconButton(icon = Icons.Default.ArrowBack) {
-                        navController.popBackStack()
+                    MainIconButton(icon = Icons.Default.ArrowBack) {//puedo quitar el recurso "ArrowBack" y elegir alguno de los que vienen por default
+                        navController.popBackStack()//relacionado a lo de pila y cola. Destruye la vista actual ya que está sobrepuesta sobre la principalk y permite regresar
                     }
                 }
             )
-            
+
         }
     ) {
         ContentAddView(it = it, navController = navController,cronometroVM, dataVM )

@@ -8,6 +8,12 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
+
+/*aquí creamos un repositorio que será utilizadon en ViewModel
+
+
+
+ */
 class CronosRepository@Inject constructor(private val cronoDatabaseDao:CronosDatabaseDao) {
     suspend fun addCrono( crono: Cronos ) = cronoDatabaseDao.insert(crono)
     suspend fun updateCrono(crono: Cronos) = cronoDatabaseDao.update(crono = crono)

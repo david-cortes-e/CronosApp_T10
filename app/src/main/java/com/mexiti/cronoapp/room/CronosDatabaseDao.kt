@@ -16,7 +16,7 @@ interface CronosDatabaseDao {
     @Query("SELECT * FROM cronos")
     fun getCronos(): Flow<List<Cronos>>
     @Query("SELECT * FROM cronos Where id=:id")
-    fun getCronosById(id:Long): Flow<Cronos>
+    fun getCronosById(id:Long): Flow<Cronos>//parecido a corrutinas, permite crear datos en segundo plano (cronometro corre mientras usamos otra app en el celular
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(crono:Cronos)

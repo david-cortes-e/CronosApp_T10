@@ -14,3 +14,12 @@ data class Cronos(
     val crono:Long
 )
 
+/*@Entity(tableName = "cronos")
+data class Oficina(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    @ColumnInfo(name = "title")
+    val title: String,
+    @ColumnInfo(name = "crono")
+    val crono:Long
+)*/

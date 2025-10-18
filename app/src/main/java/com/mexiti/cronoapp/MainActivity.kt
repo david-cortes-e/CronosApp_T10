@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         val cronometroVM:CronometroViewModel by viewModels()
         val dataVM:DataViewModel by viewModels()
         setContent {
-                NavManager(cronometroVM,dataVM)
+            NavManager(cronometroVM,dataVM)
         }
     }
 }
