@@ -1,5 +1,5 @@
+//Esta es la tarea 10
 package com.mexiti.cronoapp.ui.views
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
